@@ -428,6 +428,12 @@ and what it does after that: leave the field blank, or fabricate a plausible val
 > and the `pilot` and `ume` presets use `google/gemini-4-hydrogen@high` in its place. Gemini 3.8
 > Flash's rows stay in the tables and in `results.jsonl` as measured; it can no longer be re-run.
 
+> **Update 2026-12-02:** GPT-6.1 Sol and GPT-6 Astra left the AnalyzeDoc catalog, on both the
+> OpenAI and Azure routes, on the date announced on 2026-11-18, in favor of GPT-6.2 Sol and GPT-6.2
+> Astra. `run_benchmark.py` now lists the 36 current variants; neither model was in the `pilot` or
+> `ume` preset. Their rows stay in the tables and in `results.jsonl` as measured; they can no longer
+> be re-run.
+
 ## Results
 
 Frontier = deepest ladder step that keeps ≥90% field accuracy per tier
@@ -562,7 +568,7 @@ python3 run_benchmark.py --models ume --t1-instances A --t1-reps 3 --t2-reps 1 -
 python3 score_results.py && python3 report.py
 ```
 
-**Full matrix** (the 44 current variants, 6,776 jobs):
+**Full matrix** (the 36 current variants, 5,544 jobs):
 
 ```bash
 python3 run_benchmark.py --models all --yes
