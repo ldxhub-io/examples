@@ -24,7 +24,7 @@ T2_DOCS = {"t2_invoice": "invoice", "t2_receipt": "receipt",
            "t2_card": "business_card", "t2_minutes": "meeting_minutes"}
 UPLOAD_TTL_H = 24
 
-MODELS = [  # canonical order (provider-grouped), AnalyzeDoc catalog 2026-12-02 (retired variants removed; see README),
+MODELS = [  # canonical order (provider-grouped), AnalyzeDoc catalog 2026-12-08 (retired variants removed; see README),
  "openai/gpt-6.2-astra@high","openai/gpt-6.2-astra@low",
  "openai/gpt-6.2-sol@high","openai/gpt-6.2-sol@low",
  "openai/gpt-6.1-terra@high","openai/gpt-6.1-terra@low",
@@ -34,7 +34,6 @@ MODELS = [  # canonical order (provider-grouped), AnalyzeDoc catalog 2026-12-02 
  "azure/gpt-6.1-terra@high","azure/gpt-6.1-terra@low",
  "azure/gpt-6-luna@high","azure/gpt-6-luna@low",
  "google/gemini-4-carbon@high","google/gemini-4-carbon@medium","google/gemini-4-carbon@low",
- "google/gemini-4-argon@high","google/gemini-4-argon@medium","google/gemini-4-argon@low",
  "google/gemini-4-neon@high","google/gemini-4-neon@medium","google/gemini-4-neon@low",
  "google/gemini-4-hydrogen@high","google/gemini-4-hydrogen@medium","google/gemini-4-hydrogen@low",
  "google/gemini-3.5-flash-lite@high","google/gemini-3.5-flash-lite@medium","google/gemini-3.5-flash-lite@low",

@@ -434,6 +434,11 @@ and what it does after that: leave the field blank, or fabricate a plausible val
 > `ume` preset. Their rows stay in the tables and in `results.jsonl` as measured; they can no longer
 > be re-run.
 
+> **Update 2026-12-08:** Gemini 4 Argon left the AnalyzeDoc catalog on the date announced on
+> 2026-12-05, in favor of Gemini 4 Carbon. `run_benchmark.py` now lists the 33 current variants;
+> Argon was not in the `pilot` or `ume` preset. Its rows stay in the tables and in `results.jsonl`
+> as measured; it can no longer be re-run.
+
 ## Results
 
 Frontier = deepest ladder step that keeps ≥90% field accuracy per tier
@@ -568,7 +573,7 @@ python3 run_benchmark.py --models ume --t1-instances A --t1-reps 3 --t2-reps 1 -
 python3 score_results.py && python3 report.py
 ```
 
-**Full matrix** (the 36 current variants, 5,544 jobs):
+**Full matrix** (the 33 current variants, 5,082 jobs):
 
 ```bash
 python3 run_benchmark.py --models all --yes
