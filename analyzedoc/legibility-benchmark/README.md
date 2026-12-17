@@ -2,8 +2,8 @@
 
 One Japanese invoice, rendered on a fixed 2480×3508 canvas, degraded through seven
 simulated scan resolutions (300 → 25 dpi). Twelve fields across four font tiers
-(28 pt title down to 7.5 pt fine print). **87 vision model variants, 5 repeats each,
-13,398 jobs — final state: 13,398 completed, 0 unparseable outputs.**
+(28 pt title down to 7.5 pt fine print). **89 vision model variants, 5 repeats each,
+13,706 jobs — final state: 13,706 completed, 0 unparseable outputs.**
 
 The question is not *which model is best*. It is **where each model stops reading —
 and what it does after that: leave the field blank, or fabricate a plausible value.**
@@ -44,7 +44,7 @@ and what it does after that: leave the field blank, or fabricate a plausible val
    48 times across Gemini variants — **at 300 dpi, on perfectly legible text**. The
    fictional credit union with no real-world neighbor was read correctly under the same
    conditions. Language priors can override vision even when reading is easy.
-6. **Classification survives reading loss.** 83 of 87 variants classified all 84
+6. **Classification survives reading loss.** 85 of 89 variants classified all 84
    documents correctly at every degradation step — models that cannot read a document
    can still tell what kind of document it is. Two of the four exceptions are the Azure
    GPT-6 Luna variants, measured before OpenAI's 2026-09-25 image fix; after the fix,
@@ -459,6 +459,28 @@ and what it does after that: leave the field blank, or fabricate a plausible val
 > counts stayed within three fields (body fabrications 33 against 32, fine-tier 27 against 29;
 > p≥0.87).
 
+> **Update 2026-12-17:** GPT-6.3 Astra added via Azure (89 variants). As on the OpenAI route, it
+> keeps GPT-6.2 Astra's token rates ($8/$40), and LDX hub retires GPT-6.2 Astra on the Azure route on
+> 2026-12-31, so this same-price successor gets rows as the Astra tier's next observation point on
+> that route too. Like GPT-6.2 Astra, it runs with `reasoning.effort: low`. GPT-6.2 Astra was re-run
+> on the Azure route the same day, so the comparison below is same-day; its previous rows
+> (2026-11-18) remain in [`results/2026-11/results.jsonl`](results/2026-11/results.jsonl).
+> **Via Azure, too, GPT-6.3 Astra reads like GPT-6.2 Astra.** The frontiers are the same
+> (L6 / L6 / L5 / L4 at `@high`, the title tier only at `@low`). At 25 dpi its two variants got 67 of
+> 100 body fields right and fabricated 32, against 71 and 29 for GPT-6.2 Astra (p=0.76; one near
+> match for GPT-6.3 Astra), and left 53 of 80 fine-tier fields blank and fabricated 27, against 47
+> and 29 (p=0.87). Both variants classify all 84 T2 documents. Unlike on the OpenAI route, the
+> gateway counted the same input tokens for both models on every page (1,363 per extraction job and
+> 1,150 per classification job at `@high`, 614 and 401 at `@low`); GPT-6.3 Astra again wrote less
+> (70 and 86 output tokens per job at `@high` and `@low`, against 83 and 97).
+> **On fine print the route made a difference.** At `@high` GPT-6.3 Astra read all 40 fine-tier
+> fields at 50 dpi via Azure, against 32 via OpenAI on 2026-12-12 (p≈0.005), while the gateway
+> counted 1,994 fewer input tokens per job on the Azure route. GPT-6.2 Astra leans the same way within
+> noise (37 against 35, p=0.71), but on either side of the 90% bar, so for both models the fine-tier
+> frontier is L4 via Azure and L3 via OpenAI. The re-run reproduced GPT-6.2 Astra's earlier Azure
+> rows: 39 of its 56 summary cells are identical, neither frontier moved, and its 25 dpi fabrication
+> counts moved by three and five fields (body 29 against 32, fine-tier 29 against 24; p≥0.50).
+
 ## Results
 
 Frontier = deepest ladder step that keeps ≥90% field accuracy per tier
@@ -493,8 +515,10 @@ L3=70, L4=50, L5=35, L6=25 dpi.
 | `openai/gpt-5.5@low` | L6 | × | × | × | 62% | 84/84 |
 | `openai/gpt-5.4@high` | L6 | L5 | L4 | L2 | 46% | 84/84 |
 | `openai/gpt-5.4-mini@high` | L6 | L5 | L4 | L0 | 78% | 84/84 |
-| `azure/gpt-6.2-astra@high` | L6 | L6 | L5 | L4 | 32% | 84/84 |
-| `azure/gpt-6.2-astra@low` | L6 | × | × | × | 32% | 84/84 |
+| `azure/gpt-6.3-astra@high` | L6 | L6 | L5 | L4 | 36% | 84/84 |
+| `azure/gpt-6.3-astra@low` | L6 | × | × | × | 28% | 84/84 |
+| `azure/gpt-6.2-astra@high` | L6 | L6 | L5 | L4 | 30% | 84/84 |
+| `azure/gpt-6.2-astra@low` | L6 | × | × | × | 28% | 84/84 |
 | `azure/gpt-6.2-sol@high` | L6 | L6 | L6 | L4 | 10% | 84/84 |
 | `azure/gpt-6.2-sol@low` | L6 | × | × | × | 10% | 84/84 |
 | `azure/gpt-6.1-sol@high` | L6 | L5 | L5 | L3 | 70% | 84/84 |
@@ -595,7 +619,7 @@ python3 run_benchmark.py --models ume --t1-instances A --t1-reps 3 --t2-reps 1 -
 python3 score_results.py && python3 report.py
 ```
 
-**Full matrix** (the 35 current variants, 5,390 jobs):
+**Full matrix** (the 37 current variants, 5,698 jobs):
 
 ```bash
 python3 run_benchmark.py --models all --yes
@@ -618,7 +642,7 @@ adds one if needed).
 Because raw model outputs are stored in `results.jsonl`, you can change the scoring
 rules and re-score **without re-running a single job**.
 
-(The raw log contains 13,402 records; four are duplicate resubmissions after a
+(The raw log contains 13,710 records; four are duplicate resubmissions after a
 network interruption during the July run. The scorer takes the last record per job
 key, so re-scoring this exact file reproduces the published tables.)
 
@@ -652,7 +676,7 @@ key, so re-scoring this exact file reproduces the published tables.)
   fix. Azure file uploads failed from 2026-09-28 until 2026-10-06; the Azure GPT-6 Sol rows
   were re-measured once they worked again, and `azure/gpt-6.1-sol` was added the same day.
 - LDX hub is the harness here, not a subject — it builds no models. One API key across
-  OpenAI, Azure, Google, Anthropic and AWS is what makes an 87-variant matrix practical.
+  OpenAI, Azure, Google, Anthropic and AWS is what makes an 89-variant matrix practical.
 
 ## Maintenance
 

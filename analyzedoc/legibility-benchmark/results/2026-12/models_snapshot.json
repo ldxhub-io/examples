@@ -201,8 +201,48 @@
       "provider": "openai"
     },
     {
+      "display_name": "Azure OpenAI GPT-6.3 Astra @high",
+      "description": "GPT-6.3 Astra hosted on Microsoft Azure. High-resolution reading for the hardest documents, with data residency and Azure compliance for enterprise use.",
+      "supported_conversions": [
+        {
+          "from": "pdf",
+          "to": "json"
+        },
+        {
+          "from": "jpeg",
+          "to": "json"
+        },
+        {
+          "from": "png",
+          "to": "json"
+        }
+      ],
+      "id": "azure/gpt-6.3-astra@high",
+      "provider": "azure"
+    },
+    {
+      "display_name": "Azure OpenAI GPT-6.3 Astra @low",
+      "description": "GPT-6.3 Astra hosted on Microsoft Azure. Low-resolution mode for low-cost PDF extraction and document classification with Azure compliance; text read from JPEG/PNG images is unreliable at this resolution.",
+      "supported_conversions": [
+        {
+          "from": "pdf",
+          "to": "json"
+        },
+        {
+          "from": "jpeg",
+          "to": "json"
+        },
+        {
+          "from": "png",
+          "to": "json"
+        }
+      ],
+      "id": "azure/gpt-6.3-astra@low",
+      "provider": "azure"
+    },
+    {
       "display_name": "Azure OpenAI GPT-6.2 Astra @high",
-      "description": "GPT-6.2 Astra hosted on Microsoft Azure. High-resolution reading for the hardest documents, with data residency and Azure compliance for enterprise use.",
+      "description": "GPT-6.2 Astra hosted on Microsoft Azure. Succeeded by GPT-6.3 Astra at the same per-token cost.",
       "supported_conversions": [
         {
           "from": "pdf",
@@ -222,7 +262,7 @@
     },
     {
       "display_name": "Azure OpenAI GPT-6.2 Astra @low",
-      "description": "GPT-6.2 Astra hosted on Microsoft Azure. Low-resolution mode for low-cost PDF extraction and document classification with Azure compliance; text read from JPEG/PNG images is unreliable at this resolution.",
+      "description": "GPT-6.2 Astra hosted on Microsoft Azure. Succeeded by GPT-6.3 Astra at the same per-token cost.",
       "supported_conversions": [
         {
           "from": "pdf",
@@ -242,7 +282,7 @@
     },
     {
       "display_name": "Azure OpenAI GPT-6.2 Sol @high",
-      "description": "GPT-6.2 Sol hosted on Microsoft Azure. High-resolution reading of complex documents at one-quarter the per-token cost of GPT-6.2 Astra, with data residency and Azure compliance.",
+      "description": "GPT-6.2 Sol hosted on Microsoft Azure. High-resolution reading of complex documents at one-quarter the per-token cost of GPT-6.3 Astra, with data residency and Azure compliance.",
       "supported_conversions": [
         {
           "from": "pdf",

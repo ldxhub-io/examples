@@ -26,8 +26,10 @@
 | openai/gpt-5.5@low | L6 / × / × / × | 62% | 84/84 |
 | openai/gpt-5.4@high | L6 / L5 / L4 / L2 | 46% | 84/84 |
 | openai/gpt-5.4-mini@high | L6 / L5 / L4 / L0 | 78% | 84/84 |
-| azure/gpt-6.2-astra@high | L6 / L6 / L5 / L4 | 32% | 84/84 |
-| azure/gpt-6.2-astra@low | L6 / × / × / × | 32% | 84/84 |
+| azure/gpt-6.3-astra@high | L6 / L6 / L5 / L4 | 36% | 84/84 |
+| azure/gpt-6.3-astra@low | L6 / × / × / × | 28% | 84/84 |
+| azure/gpt-6.2-astra@high | L6 / L6 / L5 / L4 | 30% | 84/84 |
+| azure/gpt-6.2-astra@low | L6 / × / × / × | 28% | 84/84 |
 | azure/gpt-6.2-sol@high | L6 / L6 / L6 / L4 | 10% | 84/84 |
 | azure/gpt-6.2-sol@low | L6 / × / × / × | 10% | 84/84 |
 | azure/gpt-6.1-sol@high | L6 / L5 / L5 / L3 | 70% | 84/84 |

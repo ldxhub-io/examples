@@ -36,6 +36,8 @@ DEFAULT_ORDER = [
  "openai/gpt-5.5@low",
  "openai/gpt-5.4@high",
  "openai/gpt-5.4-mini@high",
+ "azure/gpt-6.3-astra@high",
+ "azure/gpt-6.3-astra@low",
  "azure/gpt-6.2-astra@high",
  "azure/gpt-6.2-astra@low",
  "azure/gpt-6.2-sol@high",
