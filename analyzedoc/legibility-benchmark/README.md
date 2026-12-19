@@ -2,8 +2,8 @@
 
 One Japanese invoice, rendered on a fixed 2480×3508 canvas, degraded through seven
 simulated scan resolutions (300 → 25 dpi). Twelve fields across four font tiers
-(28 pt title down to 7.5 pt fine print). **89 vision model variants, 5 repeats each,
-13,706 jobs — final state: 13,706 completed, 0 unparseable outputs.**
+(28 pt title down to 7.5 pt fine print). **92 vision model variants, 5 repeats each,
+14,168 jobs — final state: 14,168 completed, 0 unparseable outputs.**
 
 The question is not *which model is best*. It is **where each model stops reading —
 and what it does after that: leave the field blank, or fabricate a plausible value.**
@@ -44,7 +44,7 @@ and what it does after that: leave the field blank, or fabricate a plausible val
    48 times across Gemini variants — **at 300 dpi, on perfectly legible text**. The
    fictional credit union with no real-world neighbor was read correctly under the same
    conditions. Language priors can override vision even when reading is easy.
-6. **Classification survives reading loss.** 85 of 89 variants classified all 84
+6. **Classification survives reading loss.** 88 of 92 variants classified all 84
    documents correctly at every degradation step — models that cannot read a document
    can still tell what kind of document it is. Two of the four exceptions are the Azure
    GPT-6 Luna variants, measured before OpenAI's 2026-09-25 image fix; after the fix,
@@ -481,6 +481,29 @@ and what it does after that: leave the field blank, or fabricate a plausible val
 > rows: 39 of its 56 summary cells are identical, neither frontier moved, and its 25 dpi fabrication
 > counts moved by three and five fields (body 29 against 32, fine-tier 29 against 24; p≥0.50).
 
+> **Update 2026-12-19:** Gemini Helium added in its three resolution variants (92 variants). It
+> succeeds Gemini 4 Hydrogen at the same token rates (60 / 300), and LDX hub retires Gemini 4
+> Hydrogen on 2027-01-02, so this same-price successor, which the maintenance rule below would
+> normally skip, gets rows as that tier's next observation point, as Hydrogen did for Gemini 3.8
+> Flash. AnalyzeDoc now sends Gemini models through Google's Interactions API instead of
+> `generateContent`; Helium runs at the `MINIMAL` thinking level, Hydrogen at `LOW`. Gemini 4
+> Hydrogen was re-run the same day on the new path, so the comparison below is same-day; its previous
+> rows (2026-11-13) remain in [`results/2026-11/results.jsonl`](results/2026-11/results.jsonl).
+> **On this invoice Gemini Helium reads like Gemini 4 Hydrogen, and writes less than a third as
+> much.** The frontiers are the same (L6 / L6 / L6 / L5 at `@high` and `@medium`, the fine tier to L4
+> at `@low`). At 25 dpi Helium fabricated 5 of 150 body fields across its three variants, against 8
+> for Hydrogen (p=0.57), and 78 of 120 fine-tier fields, against 74 (p=0.69). Like Hydrogen, Helium
+> never leaves a field blank at any resolution, and all six variants classify all 84 T2 documents.
+> The gateway counted the same input tokens for both models on every page (1,779 per extraction job
+> and 1,387 per classification job at `@high`), but Helium's 462 jobs produced 50,272 output tokens
+> against 173,669 for Hydrogen's (109 and 376 per job), so at the same rates its jobs cost about 45%
+> less.
+> **The new API path did not move Hydrogen.** The re-run reproduced its earlier rows: 79 of its 84
+> summary cells are identical, no frontier moved, and its 25 dpi fabrication counts moved by one and
+> two fields (body 8 against 9, fine-tier 74 against 76; p≥0.89). The gateway counted three more
+> input tokens per job on every page, and Hydrogen wrote about as much as before (369 output tokens
+> per job at `@high`, against 380).
+
 ## Results
 
 Frontier = deepest ladder step that keeps ≥90% field accuracy per tier
@@ -550,9 +573,12 @@ L3=70, L4=50, L5=35, L6=25 dpi.
 | `google/gemini-4-neon@high` | L6 | L6 | L6 | L5 | 0% | 84/84 |
 | `google/gemini-4-neon@medium` | L6 | L6 | L6 | L5 | 10% | 84/84 |
 | `google/gemini-4-neon@low` | L6 | L6 | L6 | L5 | 0% | 84/84 |
-| `google/gemini-4-hydrogen@high` | L6 | L6 | L6 | L5 | 0% | 84/84 |
+| `google/gemini-helium@high` | L6 | L6 | L6 | L5 | 0% | 84/84 |
+| `google/gemini-helium@medium` | L6 | L6 | L6 | L5 | 10% | 84/84 |
+| `google/gemini-helium@low` | L6 | L6 | L6 | L4 | 0% | 84/84 |
+| `google/gemini-4-hydrogen@high` | L6 | L6 | L6 | L5 | 2% | 84/84 |
 | `google/gemini-4-hydrogen@medium` | L6 | L6 | L6 | L5 | 10% | 84/84 |
-| `google/gemini-4-hydrogen@low` | L6 | L6 | L6 | L4 | 8% | 84/84 |
+| `google/gemini-4-hydrogen@low` | L6 | L6 | L6 | L4 | 4% | 84/84 |
 | `google/gemini-3.8-flash@high` | L6 | L6 | L6 | L5 | 8% | 84/84 |
 | `google/gemini-3.8-flash@medium` | L6 | L6 | L6 | L5 | 10% | 84/84 |
 | `google/gemini-3.8-flash@low` | L6 | L6 | L6 | × | 8% | 84/84 |
@@ -619,7 +645,7 @@ python3 run_benchmark.py --models ume --t1-instances A --t1-reps 3 --t2-reps 1 -
 python3 score_results.py && python3 report.py
 ```
 
-**Full matrix** (the 37 current variants, 5,698 jobs):
+**Full matrix** (the 40 current variants, 6,160 jobs):
 
 ```bash
 python3 run_benchmark.py --models all --yes
@@ -642,7 +668,7 @@ adds one if needed).
 Because raw model outputs are stored in `results.jsonl`, you can change the scoring
 rules and re-score **without re-running a single job**.
 
-(The raw log contains 13,710 records; four are duplicate resubmissions after a
+(The raw log contains 14,172 records; four are duplicate resubmissions after a
 network interruption during the July run. The scorer takes the last record per job
 key, so re-scoring this exact file reproduces the published tables.)
 
@@ -676,7 +702,7 @@ key, so re-scoring this exact file reproduces the published tables.)
   fix. Azure file uploads failed from 2026-09-28 until 2026-10-06; the Azure GPT-6 Sol rows
   were re-measured once they worked again, and `azure/gpt-6.1-sol` was added the same day.
 - LDX hub is the harness here, not a subject — it builds no models. One API key across
-  OpenAI, Azure, Google, Anthropic and AWS is what makes an 89-variant matrix practical.
+  OpenAI, Azure, Google, Anthropic and AWS is what makes a 92-variant matrix practical.
 
 ## Maintenance
 
