@@ -401,8 +401,8 @@
       "provider": "azure"
     },
     {
-      "display_name": "Google Gemini 4 Carbon @high",
-      "description": "Google's Carbon-tier model of the Gemini 4 generation. High-resolution reading for dense layouts, small fonts, and numeric tables at a premium cost.",
+      "display_name": "Google Gemini Carbon @high",
+      "description": "Google's Carbon-tier Gemini model. High-resolution reading for dense layouts, small fonts, and numeric tables at a premium cost.",
       "supported_conversions": [
         {
           "from": "pdf",
@@ -421,8 +421,8 @@
       "provider": "google"
     },
     {
-      "display_name": "Google Gemini 4 Carbon @medium",
-      "description": "Google's Carbon-tier model of the Gemini 4 generation. Balanced resolution that uses about half the input tokens per page of Gemini 4 Carbon @high.",
+      "display_name": "Google Gemini Carbon @medium",
+      "description": "Google's Carbon-tier Gemini model. Balanced resolution that uses about half the input tokens per page of Gemini Carbon @high.",
       "supported_conversions": [
         {
           "from": "pdf",
@@ -441,8 +441,8 @@
       "provider": "google"
     },
     {
-      "display_name": "Google Gemini 4 Carbon @low",
-      "description": "Google's Carbon-tier model of the Gemini 4 generation. Low-resolution reading for clean, large-text documents, using about a quarter of the input tokens per page of Gemini 4 Carbon @high.",
+      "display_name": "Google Gemini Carbon @low",
+      "description": "Google's Carbon-tier Gemini model. Low-resolution reading for clean, large-text documents, using about a quarter of the input tokens per page of Gemini Carbon @high.",
       "supported_conversions": [
         {
           "from": "pdf",
@@ -461,8 +461,8 @@
       "provider": "google"
     },
     {
-      "display_name": "Google Gemini 4 Neon @high",
-      "description": "Google's Neon-tier model of the Gemini 4 generation. High-resolution reading for dense layouts, small fonts, and numeric tables at 75% of the per-token cost of Gemini 4 Carbon.",
+      "display_name": "Google Gemini Neon @high",
+      "description": "Google's Neon-tier Gemini model. High-resolution reading for dense layouts, small fonts, and numeric tables at 75% of the per-token cost of Gemini Carbon.",
       "supported_conversions": [
         {
           "from": "pdf",
@@ -481,8 +481,8 @@
       "provider": "google"
     },
     {
-      "display_name": "Google Gemini 4 Neon @medium",
-      "description": "Google's Neon-tier model of the Gemini 4 generation. Balanced resolution that uses about half the input tokens per page of Gemini 4 Neon @high.",
+      "display_name": "Google Gemini Neon @medium",
+      "description": "Google's Neon-tier Gemini model. Balanced resolution that uses about half the input tokens per page of Gemini Neon @high.",
       "supported_conversions": [
         {
           "from": "pdf",
@@ -501,8 +501,8 @@
       "provider": "google"
     },
     {
-      "display_name": "Google Gemini 4 Neon @low",
-      "description": "Google's Neon-tier model of the Gemini 4 generation. Low-resolution reading for clean, large-text documents, using about a quarter of the input tokens per page of Gemini 4 Neon @high.",
+      "display_name": "Google Gemini Neon @low",
+      "description": "Google's Neon-tier Gemini model. Low-resolution reading for clean, large-text documents, using about a quarter of the input tokens per page of Gemini Neon @high.",
       "supported_conversions": [
         {
           "from": "pdf",
@@ -522,7 +522,7 @@
     },
     {
       "display_name": "Google Gemini Helium @high",
-      "description": "Google's Helium-tier Gemini model. High-resolution reading for dense layouts, small fonts, and numeric tables at under 40% of the per-token cost of Gemini 4 Carbon.",
+      "description": "Google's Helium-tier Gemini model. High-resolution reading for dense layouts, small fonts, and numeric tables at under 40% of the per-token cost of Gemini Carbon.",
       "supported_conversions": [
         {
           "from": "pdf",
@@ -581,8 +581,8 @@
       "provider": "google"
     },
     {
-      "display_name": "Google Gemini 4 Hydrogen @high",
-      "description": "Google's Hydrogen-tier model of the Gemini 4 generation. Succeeded by Gemini Helium at the same per-token cost.",
+      "display_name": "Google Gemini Hydrogen @high",
+      "description": "Google's Hydrogen-tier Gemini model. Succeeded by Gemini Helium at the same per-token cost.",
       "supported_conversions": [
         {
           "from": "pdf",
@@ -601,8 +601,8 @@
       "provider": "google"
     },
     {
-      "display_name": "Google Gemini 4 Hydrogen @medium",
-      "description": "Google's Hydrogen-tier model of the Gemini 4 generation. Succeeded by Gemini Helium at the same per-token cost.",
+      "display_name": "Google Gemini Hydrogen @medium",
+      "description": "Google's Hydrogen-tier Gemini model. Succeeded by Gemini Helium at the same per-token cost.",
       "supported_conversions": [
         {
           "from": "pdf",
@@ -621,8 +621,8 @@
       "provider": "google"
     },
     {
-      "display_name": "Google Gemini 4 Hydrogen @low",
-      "description": "Google's Hydrogen-tier model of the Gemini 4 generation. Succeeded by Gemini Helium at the same per-token cost.",
+      "display_name": "Google Gemini Hydrogen @low",
+      "description": "Google's Hydrogen-tier Gemini model. Succeeded by Gemini Helium at the same per-token cost.",
       "supported_conversions": [
         {
           "from": "pdf",
@@ -701,8 +701,28 @@
       "provider": "google"
     },
     {
+      "display_name": "Claude Opus 5.6",
+      "description": "Anthropic's Opus-tier model of the Claude 5.6 generation. Demanding document extraction at half the cost of Claude Fable 5.2.",
+      "supported_conversions": [
+        {
+          "from": "pdf",
+          "to": "json"
+        },
+        {
+          "from": "jpeg",
+          "to": "json"
+        },
+        {
+          "from": "png",
+          "to": "json"
+        }
+      ],
+      "id": "anthropic/claude-opus-5-6",
+      "provider": "anthropic"
+    },
+    {
       "display_name": "Claude Opus 5.5",
-      "description": "Anthropic's Opus-tier model of the Claude 5.5 generation. Demanding document extraction at half the cost of Claude Fable 5.2.",
+      "description": "Anthropic's Opus-tier model of the Claude 5.5 generation. Succeeded by Claude Opus 5.6 at the same per-token cost.",
       "supported_conversions": [
         {
           "from": "pdf",
@@ -721,8 +741,28 @@
       "provider": "anthropic"
     },
     {
+      "display_name": "Claude Sonnet 5.6",
+      "description": "Anthropic's Sonnet-tier model of the Claude 5.6 generation. Demanding document extraction at half the cost of Claude Opus 5.6.",
+      "supported_conversions": [
+        {
+          "from": "pdf",
+          "to": "json"
+        },
+        {
+          "from": "jpeg",
+          "to": "json"
+        },
+        {
+          "from": "png",
+          "to": "json"
+        }
+      ],
+      "id": "anthropic/claude-sonnet-5-6",
+      "provider": "anthropic"
+    },
+    {
       "display_name": "Claude Sonnet 5.5",
-      "description": "Anthropic's Sonnet-tier model of the Claude 5.5 generation. Demanding document extraction at half the cost of Claude Opus 5.5.",
+      "description": "Anthropic's Sonnet-tier model of the Claude 5.5 generation. Succeeded by Claude Sonnet 5.6 at the same per-token cost.",
       "supported_conversions": [
         {
           "from": "pdf",
@@ -742,7 +782,7 @@
     },
     {
       "display_name": "Claude Haiku 5.5",
-      "description": "Anthropic's Haiku-tier model of the Claude 5.5 generation. Document extraction at one-quarter the cost of Claude Sonnet 5.5.",
+      "description": "Anthropic's Haiku-tier model of the Claude 5.5 generation. Document extraction at one-quarter the cost of Claude Sonnet 5.6.",
       "supported_conversions": [
         {
           "from": "pdf",

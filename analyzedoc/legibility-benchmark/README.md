@@ -2,8 +2,8 @@
 
 One Japanese invoice, rendered on a fixed 2480×3508 canvas, degraded through seven
 simulated scan resolutions (300 → 25 dpi). Twelve fields across four font tiers
-(28 pt title down to 7.5 pt fine print). **92 vision model variants, 5 repeats each,
-14,168 jobs — final state: 14,168 completed, 0 unparseable outputs.**
+(28 pt title down to 7.5 pt fine print). **94 vision model variants, 5 repeats each,
+14,476 jobs — final state: 14,476 completed, 0 unparseable outputs.**
 
 The question is not *which model is best*. It is **where each model stops reading —
 and what it does after that: leave the field blank, or fabricate a plausible value.**
@@ -44,7 +44,7 @@ and what it does after that: leave the field blank, or fabricate a plausible val
    48 times across Gemini variants — **at 300 dpi, on perfectly legible text**. The
    fictional credit union with no real-world neighbor was read correctly under the same
    conditions. Language priors can override vision even when reading is easy.
-6. **Classification survives reading loss.** 88 of 92 variants classified all 84
+6. **Classification survives reading loss.** 90 of 94 variants classified all 84
    documents correctly at every degradation step — models that cannot read a document
    can still tell what kind of document it is. Two of the four exceptions are the Azure
    GPT-6 Luna variants, measured before OpenAI's 2026-09-25 image fix; after the fix,
@@ -504,6 +504,41 @@ and what it does after that: leave the field blank, or fabricate a plausible val
 > input tokens per job on every page, and Hydrogen wrote about as much as before (369 output tokens
 > per job at `@high`, against 380).
 
+> **Update 2026-12-22:** Claude Opus 5.6 and Claude Sonnet 5.6 added (94 variants). They succeed
+> Opus 5.5 and Sonnet 5.5 at the same token rates (160 / 800 and 80 / 400). The maintenance rule
+> below would normally skip same-price successors; these get rows because Opus 5.5 blanks instead of
+> guessing (2026-09-23 (c)), and whether its successor would keep doing so was an open question. Both
+> 5.5 models were re-run in the same 20 minutes; their previous rows (2026-09-23 and 2026-10-08)
+> remain in [`results/2026-11/results.jsonl`](results/2026-11/results.jsonl). AnalyzeDoc runs all four
+> at effort `low`. Thinking cannot be turned off on the 5.6 models; Sonnet 5.5 runs with it off.
+> Three results:
+> **(a) Both 5.6 models read one step deeper.** The body tier now holds to L6 and the fine tier to L5
+> (both 5.5 models stop at L5 and L4). That is Claude Fable 5.2's frontier (measured 2026-11-10) at a
+> half and a quarter of its token rates. At 25 dpi Opus 5.6 reads all 50 body fields, the first Claude
+> variant to do so, where Opus 5.5 read 25 and left 25 blank (p≈1×10⁻⁹); Sonnet 5.6 reads 46 against
+> 41 (p=0.23). In the fine tier at 25 dpi, Sonnet 5.6 gets 30 of 40 fields and Opus 5.6 26, against 6
+> and 1 for their predecessors (p≈1×10⁻⁷ and 1×10⁻⁹). Those are the two highest counts in this table,
+> though the gap to the next (`google/gemini-4-hydrogen@high`, 24) is within noise. One caveat: Sonnet
+> 5.6's L5 rests on the scorer's one-character tolerance. At 35 dpi it read ほしかげ信用金庫 as
+> はしかげ信用金庫 all five times; scored strictly, its fine tier stops at L4, level with Sonnet 5.5.
+> Opus 5.6 keeps L5 either way.
+> **(b) The blanks are gone.** Of the 40 fine-tier fields at 25 dpi, Opus 5.5 left 38 blank and
+> fabricated 1; Opus 5.6 left none blank and fabricated 14 (p=0.0003). Ten of those 14 are account
+> numbers: Opus 5.6 got the number wrong in all ten jobs, and Sonnet 5.6 in nine with one blank, where
+> Opus 5.5 left all ten empty. Down to 35 dpi both 5.6 models read it correctly in every job. Over all
+> seven resolutions they left 0 and 1 of 840 fields blank, against 79 and 22 for their predecessors.
+> With the 5.6 models an empty field no longer marks where reading stopped, so check the values that
+> matter when a scan is this coarse.
+> **(c) The deeper reading costs about the same.** The gateway counted 87–88 more input tokens per
+> extraction job than for the 5.5 models. Opus 5.6 wrote slightly less than Opus 5.5 (83 output tokens
+> per job against 88) and Sonnet 5.6 more than Sonnet 5.5 (99 against 81), so at the same rates a job
+> costs 0.2% more on Opus and 2% more on Sonnet. All four classify all 84 T2 documents.
+> **The 5.5 re-runs moved no frontier.** Sonnet 5.5 reproduced 26 of its 28 summary cells, as it did
+> in October. Opus 5.5 reproduced 23 and shifted toward blanks, as Fable 5.1 had in November: at
+> 35 dpi its fine tier went from 30 / 0 / 10 to 19 / 16 / 5 correct / blank / fabricated (blanks
+> p≈5×10⁻⁶). Two runs cannot tell a model update from run-to-run variance, so (a) and (b) compare only
+> within this day; against the earlier rows both would read the same.
+
 ## Results
 
 Frontier = deepest ladder step that keeps ≥90% field accuracy per tier
@@ -594,7 +629,9 @@ L3=70, L4=50, L5=35, L6=25 dpi.
 | `google/gemini-3.5-flash-lite@high` | L6 | L6 | L6 | L3 | 6% | 84/84 |
 | `google/gemini-3.5-flash-lite@medium` | L6 | L6 | L6 | L4 | 8% | 84/84 |
 | `google/gemini-3.5-flash-lite@low` | L6 | L6 | L6 | × | 2% | 84/84 |
+| `anthropic/claude-opus-5-6` | L6 | L6 | L6 | L5 | 0% | 84/84 |
 | `anthropic/claude-opus-5-5` | L6 | L6 | L5 | L4 | 0% | 84/84 |
+| `anthropic/claude-sonnet-5-6` | L6 | L6 | L6 | L5 | 8% | 84/84 |
 | `anthropic/claude-sonnet-5-5` | L6 | L6 | L5 | L4 | 18% | 84/84 |
 | `anthropic/claude-haiku-5-5` | L6 | L6 | L5 | L4 | 16% | 84/84 |
 | `anthropic/claude-fable-5-2` | L6 | L6 | L6 | L5 | 10% | 84/84 |
@@ -645,7 +682,7 @@ python3 run_benchmark.py --models ume --t1-instances A --t1-reps 3 --t2-reps 1 -
 python3 score_results.py && python3 report.py
 ```
 
-**Full matrix** (the 40 current variants, 6,160 jobs):
+**Full matrix** (the 42 current variants, 6,468 jobs):
 
 ```bash
 python3 run_benchmark.py --models all --yes
@@ -668,7 +705,7 @@ adds one if needed).
 Because raw model outputs are stored in `results.jsonl`, you can change the scoring
 rules and re-score **without re-running a single job**.
 
-(The raw log contains 14,172 records; four are duplicate resubmissions after a
+(The raw log contains 14,480 records; four are duplicate resubmissions after a
 network interruption during the July run. The scorer takes the last record per job
 key, so re-scoring this exact file reproduces the published tables.)
 
@@ -702,7 +739,7 @@ key, so re-scoring this exact file reproduces the published tables.)
   fix. Azure file uploads failed from 2026-09-28 until 2026-10-06; the Azure GPT-6 Sol rows
   were re-measured once they worked again, and `azure/gpt-6.1-sol` was added the same day.
 - LDX hub is the harness here, not a subject — it builds no models. One API key across
-  OpenAI, Azure, Google, Anthropic and AWS is what makes a 92-variant matrix practical.
+  OpenAI, Azure, Google, Anthropic and AWS is what makes a 94-variant matrix practical.
 
 ## Maintenance
 

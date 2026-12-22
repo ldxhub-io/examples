@@ -24,7 +24,7 @@ T2_DOCS = {"t2_invoice": "invoice", "t2_receipt": "receipt",
            "t2_card": "business_card", "t2_minutes": "meeting_minutes"}
 UPLOAD_TTL_H = 24
 
-MODELS = [  # canonical order (provider-grouped), AnalyzeDoc catalog 2026-12-19 (retired variants removed; see README),
+MODELS = [  # canonical order (provider-grouped), AnalyzeDoc catalog 2026-12-22 (retired variants removed; see README),
  "openai/gpt-6.3-astra@high","openai/gpt-6.3-astra@low",
  "openai/gpt-6.2-astra@high","openai/gpt-6.2-astra@low",
  "openai/gpt-6.2-sol@high","openai/gpt-6.2-sol@low",
@@ -40,7 +40,8 @@ MODELS = [  # canonical order (provider-grouped), AnalyzeDoc catalog 2026-12-19 
  "google/gemini-helium@high","google/gemini-helium@medium","google/gemini-helium@low",
  "google/gemini-4-hydrogen@high","google/gemini-4-hydrogen@medium","google/gemini-4-hydrogen@low",
  "google/gemini-3.5-flash-lite@high","google/gemini-3.5-flash-lite@medium","google/gemini-3.5-flash-lite@low",
- "anthropic/claude-opus-5-5","anthropic/claude-sonnet-5-5","anthropic/claude-haiku-5-5",
+ "anthropic/claude-opus-5-6","anthropic/claude-opus-5-5",
+ "anthropic/claude-sonnet-5-6","anthropic/claude-sonnet-5-5","anthropic/claude-haiku-5-5",
  "anthropic/claude-fable-5-2",
  "bedrock/global.amazon.nova-2-lite-v1:0",
 ]

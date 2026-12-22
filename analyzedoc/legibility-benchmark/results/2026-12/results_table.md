@@ -82,7 +82,9 @@
 | google/gemini-3.5-flash-lite@high | L6 / L6 / L6 / L3 | 6% | 84/84 |
 | google/gemini-3.5-flash-lite@medium | L6 / L6 / L6 / L4 | 8% | 84/84 |
 | google/gemini-3.5-flash-lite@low | L6 / L6 / L6 / × | 2% | 84/84 |
+| anthropic/claude-opus-5-6 | L6 / L6 / L6 / L5 | 0% | 84/84 |
 | anthropic/claude-opus-5-5 | L6 / L6 / L5 / L4 | 0% | 84/84 |
+| anthropic/claude-sonnet-5-6 | L6 / L6 / L6 / L5 | 8% | 84/84 |
 | anthropic/claude-sonnet-5-5 | L6 / L6 / L5 / L4 | 18% | 84/84 |
 | anthropic/claude-haiku-5-5 | L6 / L6 / L5 / L4 | 16% | 84/84 |
 | anthropic/claude-fable-5-2 | L6 / L6 / L6 / L5 | 10% | 84/84 |
