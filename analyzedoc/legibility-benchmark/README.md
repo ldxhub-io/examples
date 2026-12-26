@@ -539,6 +539,12 @@ and what it does after that: leave the field blank, or fabricate a plausible val
 > p≈5×10⁻⁶). Two runs cannot tell a model update from run-to-run variance, so (a) and (b) compare only
 > within this day; against the earlier rows both would read the same.
 
+> **Update 2026-12-26:** GPT-6.2 Astra on the OpenAI route left the AnalyzeDoc catalog on the date
+> announced on 2026-12-12, in favor of GPT-6.3 Astra. The Azure route stays until 2026-12-31.
+> `run_benchmark.py` now lists the 40 current variants; the retired model was not in the `pilot` or
+> `ume` preset. Its rows stay in the tables and in `results.jsonl` as measured; it can no longer be
+> re-run.
+
 ## Results
 
 Frontier = deepest ladder step that keeps ≥90% field accuracy per tier
@@ -682,7 +688,7 @@ python3 run_benchmark.py --models ume --t1-instances A --t1-reps 3 --t2-reps 1 -
 python3 score_results.py && python3 report.py
 ```
 
-**Full matrix** (the 42 current variants, 6,468 jobs):
+**Full matrix** (the 40 current variants, 6,160 jobs):
 
 ```bash
 python3 run_benchmark.py --models all --yes

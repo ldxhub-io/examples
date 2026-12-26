@@ -24,9 +24,8 @@ T2_DOCS = {"t2_invoice": "invoice", "t2_receipt": "receipt",
            "t2_card": "business_card", "t2_minutes": "meeting_minutes"}
 UPLOAD_TTL_H = 24
 
-MODELS = [  # canonical order (provider-grouped), AnalyzeDoc catalog 2026-12-22 (retired variants removed; see README),
+MODELS = [  # canonical order (provider-grouped), AnalyzeDoc catalog 2026-12-26 (retired variants removed; see README),
  "openai/gpt-6.3-astra@high","openai/gpt-6.3-astra@low",
- "openai/gpt-6.2-astra@high","openai/gpt-6.2-astra@low",
  "openai/gpt-6.2-sol@high","openai/gpt-6.2-sol@low",
  "openai/gpt-6.1-terra@high","openai/gpt-6.1-terra@low",
  "openai/gpt-6-luna@high","openai/gpt-6-luna@low",
